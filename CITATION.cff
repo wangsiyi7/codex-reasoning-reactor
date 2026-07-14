@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use Codex Reasoning Reactor in research or design work, please cite this repository."
+title: "Codex Reasoning Reactor"
+type: software
+authors:
+  - name: "wangsiyi7"
+version: 0.1.0
+date-released: 2026-07-13
+url: "https://github.com/wangsiyi7/codex-reasoning-reactor"
+repository-code: "https://github.com/wangsiyi7/codex-reasoning-reactor"
+license: MIT
+keywords:
+  - codex
+  - reasoning budget
+  - mcp
+  - human computer interaction

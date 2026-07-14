@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "reasoning-budget": {
+      "command": "node",
+      "args": ["${PLUGIN_ROOT}/scripts/mcp-server.mjs"],
+      "env": {
+        "REASONING_BUDGET_HOME": "${CODEX_HOME}/reasoning-budget"
+      }
+    }
+  }
+}

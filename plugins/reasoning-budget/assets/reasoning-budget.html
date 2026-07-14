@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="zh-CN" data-host="__HOST_MODE__">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root {
+      color-scheme: light;
+      --accent: #54a9f8;
+      --accent-soft: #d5edff;
+      --glow: rgba(65, 157, 242, .46);
+      --progress: 20%;
+      --ink: #122033;
+      --muted: #64758b;
+      --line: rgba(55, 88, 126, .14);
+      --surface: rgba(247, 250, 255, .96);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      min-width: 0;
+      margin: 0;
+      background: transparent;
+    }
+
+    body { padding: 4px; }
+
+    button { font: inherit; }
+
+    .budget-card {
+      position: relative;
+      width: min(100%, 460px);
+      margin: 0 auto;
+      overflow: hidden;
+      border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--line));
+      border-radius: 20px;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 82% 8%, color-mix(in srgb, var(--glow) 25%, transparent), transparent 42%),
+        linear-gradient(145deg, rgba(255,255,255,.98), var(--surface));
+      box-shadow: 0 16px 42px rgba(33, 62, 98, .13), 0 0 26px color-mix(in srgb, var(--glow) 18%, transparent);
+      transition: border-color 520ms ease, box-shadow 520ms ease;
+      isolation: isolate;
+    }
+
+    .budget-card::before {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      content: "";
+      opacity: .55;
+      background-image: radial-gradient(circle, color-mix(in srgb, var(--accent) 30%, transparent) 0 1px, transparent 1.5px);
+      background-size: 28px 28px;
+      mask-image: linear-gradient(90deg, transparent, #000 48%, #000);
+      pointer-events: none;
+    }
+
+    .topbar {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      min-height: 44px;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 10px 4px;
+    }
+
+    .title {
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 760;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .models {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .model {
+      min-width: 0;
+      min-height: 34px;
+      padding: 0 8px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      background: rgba(255,255,255,.56);
+      font-size: 9px;
+      font-weight: 760;
+      letter-spacing: .08em;
+      cursor: pointer;
+      transition: color 180ms ease, border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
+    }
+
+    .model[aria-checked="true"] {
+      border-color: color-mix(in srgb, var(--accent) 65%, transparent);
+      color: #10233a;
+      background: color-mix(in srgb, var(--accent-soft) 58%, white);
+      box-shadow: 0 0 14px color-mix(in srgb, var(--glow) 32%, transparent);
+    }
+
+    .counter {
+      min-width: 30px;
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-align: right;
+    }
+
+    .stage {
+      position: relative;
+      height: 112px;
+      margin: 0 8px;
+      overflow: hidden;
+      border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--line));
+      border-radius: 14px;
+      background:
+        radial-gradient(ellipse at 70% 50%, color-mix(in srgb, var(--glow) 28%, transparent), transparent 52%),
+        linear-gradient(110deg, rgba(226, 238, 250, .88), rgba(251, 247, 244, .76));
+      box-shadow: inset 0 0 28px rgba(90, 126, 169, .1);
+    }
+
+    .stage::after {
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(255,255,255,.66);
+      border-radius: 10px;
+      content: "";
+      pointer-events: none;
+    }
+
+    .rail {
+      position: absolute;
+      inset: 8px 22px 18px;
+    }
+
+    .baseline,
+    .fill {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      height: 16px;
+      border-radius: 999px;
+      transform: translateY(-50%);
+    }
+
+    .baseline {
+      right: 0;
+      height: 2px;
+      background: rgba(83, 112, 145, .2);
+    }
+
+    .fill {
+      width: var(--progress);
+      min-width: 12px;
+      overflow: hidden;
+      border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+      background: color-mix(in srgb, var(--glow) 22%, rgba(255,255,255,.56));
+      box-shadow: 0 0 15px color-mix(in srgb, var(--glow) 48%, transparent), inset 0 0 11px rgba(255,255,255,.52);
+      transition: width 560ms cubic-bezier(.2,.8,.2,1), border-color 420ms ease, background 420ms ease;
+    }
+
+    .trail {
+      width: 100%;
+      min-width: 310px;
+      height: 100%;
+      object-fit: fill;
+      mix-blend-mode: screen;
+      opacity: .82;
+      animation: current 2.4s ease-in-out infinite alternate;
+    }
+
+    .stops {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+    }
+
+    .stop {
+      position: absolute;
+      top: 50%;
+      display: grid;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      place-items: center;
+      color: var(--muted);
+      background: transparent;
+      cursor: pointer;
+      transform: translate(-50%, -50%);
+    }
+
+    .stop::before {
+      width: 7px;
+      height: 7px;
+      border: 1px solid rgba(73, 105, 140, .36);
+      border-radius: 50%;
+      background: white;
+      box-shadow: 0 0 0 3px rgba(241,246,251,.88);
+      content: "";
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    }
+
+    .stop[aria-checked="true"]::before {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(255,255,255,.9), 0 0 13px var(--glow);
+      transform: scale(1.3);
+    }
+
+    .stop span {
+      position: absolute;
+      top: 34px;
+      color: var(--muted);
+      font-size: 7px;
+      font-weight: 760;
+      letter-spacing: .04em;
+      opacity: .72;
+    }
+
+    .orb {
+      position: absolute;
+      top: 50%;
+      left: var(--progress);
+      z-index: 4;
+      width: 64px;
+      height: 64px;
+      overflow: hidden;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      filter: drop-shadow(0 0 11px var(--glow));
+      pointer-events: none;
+      transition: left 560ms cubic-bezier(.2,.8,.2,1), filter 420ms ease;
+    }
+
+    .orb::after {
+      position: absolute;
+      inset: 6px;
+      border: 1px solid color-mix(in srgb, var(--accent) 52%, transparent);
+      border-radius: 50%;
+      content: "";
+      box-shadow: 0 0 18px var(--glow);
+      animation: breathe 2.6s ease-in-out infinite;
+    }
+
+    .orb img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      mix-blend-mode: multiply;
+      transform: scale(1.42);
+      transition: opacity 180ms ease, transform 480ms ease;
+    }
+
+    [data-level="ultra"] .orb img {
+      mix-blend-mode: normal;
+      transform: scale(1.16);
+      animation: orbit 13s linear infinite;
+    }
+
+    .selection {
+      position: absolute;
+      right: 10px;
+      bottom: 7px;
+      left: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      color: #2e435d;
+      font-size: 9px;
+      font-weight: 760;
+      letter-spacing: .09em;
+    }
+
+    .selection strong { color: var(--accent); }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 5px;
+      padding: 7px 8px 5px;
+    }
+
+    .metric {
+      min-width: 0;
+      padding: 6px 6px 5px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: rgba(255,255,255,.58);
+    }
+
+    .metric span {
+      display: block;
+      overflow: hidden;
+      color: var(--muted);
+      font-size: 7px;
+      font-weight: 720;
+      letter-spacing: .08em;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .metric strong {
+      display: block;
+      margin-top: 2px;
+      overflow: hidden;
+      color: var(--ink);
+      font-size: 10px;
+      font-weight: 790;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .note {
+      min-height: 25px;
+      padding: 1px 12px 8px;
+      color: var(--muted);
+      font-size: 8px;
+      line-height: 1.35;
+      text-align: center;
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    html[data-host="native"] body { padding: 0; }
+    html[data-host="native"] .budget-card {
+      width: 100%;
+      border: 0;
+      border-radius: 13px;
+      box-shadow: none;
+    }
+    html[data-host="native"] .topbar { min-height: 38px; padding-top: 3px; }
+    html[data-host="native"] .title { display: none; }
+    html[data-host="native"] .topbar { grid-template-columns: 1fr auto; }
+    html[data-host="native"] .stage { height: 90px; }
+    html[data-host="native"] .rail { inset-top: 4px; }
+    html[data-host="native"] .metrics { padding-top: 5px; }
+    html[data-host="native"] .note { display: none; }
+
+    @keyframes breathe {
+      0%, 100% { opacity: .28; transform: scale(.92); }
+      50% { opacity: .72; transform: scale(1.05); }
+    }
+
+    @keyframes current {
+      from { filter: brightness(.94) saturate(.9); opacity: .62; }
+      to { filter: brightness(1.28) saturate(1.2); opacity: .95; }
+    }
+
+    @keyframes orbit {
+      from { transform: scale(1.16) rotate(0deg); }
+      to { transform: scale(1.16) rotate(360deg); }
+    }
+
+    @media (max-width: 380px) {
+      .title { display: none; }
+      .topbar { grid-template-columns: 1fr auto; }
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      html[data-host="native"] .metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .budget-card, .fill, .orb, .orb img, .stop::before { transition-duration: .01ms !important; }
+      .orb::after, .trail, [data-level="ultra"] .orb img { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="budget-card" data-level="medium" aria-label="Codex 推理预算控制室">
+    <header class="topbar">
+      <span class="title">Reasoning budget</span>
+      <div class="models" role="radiogroup" aria-label="Codex 模型"></div>
+      <strong class="counter" aria-live="polite">2/6</strong>
+    </header>
+
+    <section class="stage" aria-label="六档推理预算">
+      <div class="rail">
+        <div class="baseline"></div>
+        <div class="fill"><img class="trail" alt="" aria-hidden="true"></div>
+        <div class="stops" role="radiogroup" aria-label="推理档位"></div>
+        <div class="orb"><img alt="" aria-hidden="true"></div>
+      </div>
+      <div class="selection" aria-live="polite">
+        <span class="selection-model">5.6 Sol</span><span>·</span><strong class="selection-level">MEDIUM</strong>
+      </div>
+    </section>
+
+    <section class="metrics" aria-label="预算估算">
+      <div class="metric"><span>预计耗时</span><strong data-metric="time">—</strong></div>
+      <div class="metric"><span>相对额度</span><strong data-metric="quota">—</strong></div>
+      <div class="metric"><span>速度</span><strong data-metric="speed">—</strong></div>
+      <div class="metric"><span>任务适配</span><strong data-metric="fit">—</strong></div>
+    </section>
+    <div class="note">本地启发式估算，不代表 OpenAI 账单或额度承诺。</div>
+  </main>
+
+  <script>
+    (() => {
+      const models = [
+        { key: "luna", label: "LUNA", display: "5.6 Luna", time: .72, quota: .68, fit: 82, image: "__ASSET_LUNA__", trail: "__TRAIL_LUNA__" },
+        { key: "terra", label: "TERRA", display: "5.6 Terra", time: .96, quota: 1, fit: 89, image: "__ASSET_TERRA__", trail: "__TRAIL_TERRA__" },
+        { key: "sol", label: "SOL", display: "5.6 Sol", time: 1.22, quota: 1.28, fit: 95, image: "__ASSET_SOL__", trail: "__TRAIL_SOL__" },
+      ];
+      const levels = [
+        { key: "low", label: "LIGHT", counter: "1/6", time: .55, quota: .52, fit: -12, accent: "#8AA8C6", soft: "#DCE9F5", glow: "rgba(115,157,199,.42)" },
+        { key: "medium", label: "MEDIUM", counter: "2/6", time: .78, quota: .76, fit: -5, accent: "#54A9F8", soft: "#D5EDFF", glow: "rgba(65,157,242,.46)" },
+        { key: "high", label: "HIGH", counter: "3/6", time: 1, quota: 1, fit: 0, accent: "#23B8E6", soft: "#CFF6FF", glow: "rgba(28,181,226,.5)" },
+        { key: "xhigh", label: "XHIGH", counter: "4/6", time: 1.34, quota: 1.38, fit: 5, accent: "#15C8D8", soft: "#BDF7F8", glow: "rgba(13,195,209,.52)" },
+        { key: "max", label: "MAX", counter: "5/6", time: 1.86, quota: 1.94, fit: 8, accent: "#F5A524", soft: "#FFE6B7", glow: "rgba(239,151,27,.55)" },
+        { key: "ultra", label: "ULTRA", counter: "6/6", time: 1.32, quota: 2.8, fit: 11, accent: "#F36F25", soft: "#FFD2B8", glow: "rgba(239,92,29,.6)", image: "__ASSET_ULTRA__" },
+      ];
+      const state = { model: "sol", level: "medium", scope: "medium", filesCount: 1, taskSummary: "", parallelizable: false };
+      const card = document.querySelector(".budget-card");
+      const modelGroup = document.querySelector(".models");
+      const stopGroup = document.querySelector(".stops");
+      let requestSequence = 0;
+
+      function modelByKey(key) { return models.find((item) => item.key === key) || models.at(-1); }
+      function levelByKey(key) { return levels.find((item) => item.key === key) || levels[1]; }
+      function secondsText(value) {
+        if (value < 90) return `${Math.max(10, Math.round(value / 5) * 5)}秒`;
+        return `${Math.round((value / 60) * 2) / 2}分`;
+      }
+      function localEstimate() {
+        const model = modelByKey(state.model);
+        const level = levelByKey(state.level);
+        const scopeSeconds = { tiny: 55, small: 150, medium: 420, large: 1080 }[state.scope] || 420;
+        const parallelBenefit = level.key === "ultra" && state.parallelizable ? .72 : 1;
+        const midpoint = scopeSeconds * model.time * level.time * parallelBenefit * (level.key === "ultra" ? 1.12 : 1);
+        const quota = Math.round(model.quota * level.quota * 10) / 10;
+        const fit = Math.max(42, Math.min(99, model.fit + level.fit - (level.key === "ultra" && !state.parallelizable ? 18 : 0)));
+        return {
+          selection: { model: model.key, modelLabel: model.display, level: level.key, levelLabel: level.label, counter: level.counter },
+          estimate: {
+            timeRange: `${secondsText(midpoint * .76)}–${secondsText(midpoint * 1.24)}`,
+            quotaLabel: `约 ${quota}×`,
+            speed: midpoint < 120 ? "快" : midpoint < 480 ? "中等" : midpoint < 1200 ? "较慢" : "慢",
+            fitLabel: `${fit}%`,
+          },
+        };
+      }
+
+      function normalizeResult(result) {
+        return result?.structuredContent || result?.toolOutput || result || null;
+      }
+
+      function applyResult(result) {
+        const data = normalizeResult(result) || localEstimate();
+        if (data.input) {
+          state.model = data.input.model || state.model;
+          state.level = data.input.level || state.level;
+          state.scope = data.input.scope || state.scope;
+          state.filesCount = data.input.filesCount || state.filesCount;
+          state.taskSummary = data.input.taskSummary || state.taskSummary;
+          state.parallelizable = Boolean(data.input.parallelizable);
+        }
+        const model = modelByKey(state.model);
+        const level = levelByKey(state.level);
+        const estimate = data.estimate || localEstimate().estimate;
+        card.dataset.level = level.key;
+        document.documentElement.style.setProperty("--accent", level.accent);
+        document.documentElement.style.setProperty("--accent-soft", level.soft);
+        document.documentElement.style.setProperty("--glow", level.glow);
+        document.documentElement.style.setProperty("--progress", `${level.key === "low" ? 6 : level.index == null ? levels.indexOf(level) * 20 : level.index * 20}%`);
+        document.querySelector(".counter").textContent = level.counter;
+        document.querySelector(".selection-model").textContent = model.display;
+        document.querySelector(".selection-level").textContent = level.label;
+        document.querySelector(".orb img").src = level.image || model.image;
+        document.querySelector(".trail").src = model.trail;
+        document.querySelector('[data-metric="time"]').textContent = estimate.timeRange;
+        document.querySelector('[data-metric="quota"]').textContent = estimate.quotaLabel;
+        document.querySelector('[data-metric="speed"]').textContent = estimate.speed;
+        document.querySelector('[data-metric="fit"]').textContent = estimate.fitLabel;
+        modelGroup.querySelectorAll("button").forEach((button) => {
+          const selected = button.dataset.model === state.model;
+          button.setAttribute("aria-checked", String(selected));
+          button.tabIndex = selected ? 0 : -1;
+        });
+        stopGroup.querySelectorAll("button").forEach((button) => {
+          const selected = button.dataset.level === state.level;
+          button.setAttribute("aria-checked", String(selected));
+          button.tabIndex = selected ? 0 : -1;
+        });
+      }
+
+      async function estimate() {
+        const sequence = ++requestSequence;
+        applyResult(localEstimate());
+        const args = {
+          task_summary: state.taskSummary,
+          model: state.model,
+          level: state.level,
+          scope: state.scope,
+          files_count: state.filesCount,
+          parallelizable: state.parallelizable,
+        };
+        window.parent.postMessage({
+          jsonrpc: "2.0",
+          method: "ui/update-model-context",
+          params: { content: [{ type: "text", text: `Reasoning Budget selection: ${state.model} / ${state.level}. Estimates are heuristic.` }] },
+        }, "*");
+        if (document.documentElement.dataset.host === "native" || !window.openai?.callTool) return;
+        try {
+          const result = await window.openai.callTool("estimate_reasoning_budget", args);
+          if (sequence === requestSequence) applyResult(result);
+        } catch {
+          // The local estimate remains visible when the host declines a widget tool call.
+        }
+      }
+
+      function moveSelection(kind, index, key) {
+        const list = kind === "model" ? models : levels;
+        let target = index;
+        if (key === "ArrowLeft" || key === "ArrowDown") target = Math.max(0, index - 1);
+        else if (key === "ArrowRight" || key === "ArrowUp") target = Math.min(list.length - 1, index + 1);
+        else if (key === "Home") target = 0;
+        else if (key === "End") target = list.length - 1;
+        else return null;
+        return target;
+      }
+
+      models.forEach((model, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "model";
+        button.dataset.model = model.key;
+        button.setAttribute("role", "radio");
+        button.setAttribute("aria-label", model.display);
+        button.textContent = model.label;
+        button.addEventListener("click", () => { state.model = model.key; estimate(); });
+        button.addEventListener("keydown", (event) => {
+          const target = moveSelection("model", index, event.key);
+          if (target == null) return;
+          event.preventDefault();
+          state.model = models[target].key;
+          estimate();
+          modelGroup.children[target].focus();
+        });
+        modelGroup.appendChild(button);
+      });
+
+      levels.forEach((level, index) => {
+        level.index = index;
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "stop";
+        button.dataset.level = level.key;
+        button.style.left = `${index * 20}%`;
+        button.setAttribute("role", "radio");
+        button.setAttribute("aria-label", `${level.counter} ${level.label}`);
+        button.innerHTML = `<span>${level.label}</span>`;
+        button.addEventListener("click", () => { state.level = level.key; estimate(); });
+        button.addEventListener("keydown", (event) => {
+          const target = moveSelection("level", index, event.key);
+          if (target == null) return;
+          event.preventDefault();
+          state.level = levels[target].key;
+          estimate();
+          stopGroup.children[target].focus();
+        });
+        stopGroup.appendChild(button);
+      });
+
+      function acceptHostResult(value) {
+        const data = normalizeResult(value);
+        if (data?.selection && data?.estimate) applyResult(data);
+      }
+
+      acceptHostResult(window.openai?.toolOutput);
+      window.addEventListener("openai:set_globals", (event) => acceptHostResult(event.detail?.globals?.toolOutput), { passive: true });
+      window.addEventListener("message", (event) => {
+        const message = event.data;
+        if (message?.method === "ui/notifications/tool-result") acceptHostResult(message.params);
+        if (message?.source === "reasoning-budget" && message.type === "sync") {
+          state.model = message.model || state.model;
+          state.level = message.level || state.level;
+          state.scope = message.scope || state.scope;
+          state.filesCount = message.files_count || state.filesCount;
+          state.taskSummary = message.task_summary || state.taskSummary;
+          state.parallelizable = message.parallelizable ?? state.parallelizable;
+          applyResult(localEstimate());
+        }
+      }, { passive: true });
+
+      if (!normalizeResult(window.openai?.toolOutput)) applyResult(localEstimate());
+    })();
+  </script>
+</body>
+</html>

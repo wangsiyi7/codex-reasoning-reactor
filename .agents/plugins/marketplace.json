@@ -1,0 +1,20 @@
+{
+  "name": "codex-reasoning-reactor",
+  "interface": {
+    "displayName": "Codex Reasoning Reactor"
+  },
+  "plugins": [
+    {
+      "name": "reasoning-budget",
+      "source": {
+        "source": "local",
+        "path": "./plugins/reasoning-budget"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "name": "reasoning-budget",
+  "version": "0.1.0",
+  "description": "Estimate and visualize Codex model, reasoning time, quota impact, and task fit.",
+  "author": {
+    "name": "wangsiyi7",
+    "url": "https://github.com/wangsiyi7"
+  },
+  "homepage": "https://github.com/wangsiyi7/codex-reasoning-reactor#readme",
+  "repository": "https://github.com/wangsiyi7/codex-reasoning-reactor",
+  "license": "MIT",
+  "keywords": [
+    "codex",
+    "reasoning-budget",
+    "mcp",
+    "mcp-apps",
+    "local-first"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "\u63a8\u7406\u9884\u7b97 Reasoning Budget",
+    "shortDescription": "\u5728\u8fd0\u884c\u524d\u6bd4\u8f83\u6a21\u578b\u3001\u8017\u65f6\u3001\u989d\u5ea6\u4e0e\u4efb\u52a1\u9002\u914d\u5ea6\u3002",
+    "longDescription": "\u4e3a Codex \u7684 Luna\u3001Terra\u3001Sol \u4e0e\u516d\u4e2a\u63a8\u7406\u6863\u4f4d\u63d0\u4f9b\u53ef\u89e3\u91ca\u7684\u8017\u65f6\u533a\u95f4\u3001\u76f8\u5bf9\u989d\u5ea6\u5f71\u54cd\u3001\u901f\u5ea6\u548c\u4efb\u52a1\u9002\u914d\u4f30\u7b97\uff0c\u5e76\u4f7f\u7528\u672c\u5730\u5386\u53f2\u9010\u6b65\u6821\u51c6\u3002",
+    "developerName": "Codex Reasoning Reactor",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "\u663e\u793a\u8fd9\u4e2a\u4efb\u52a1\u7684\u63a8\u7406\u9884\u7b97\u9762\u677f\u3002",
+      "\u6bd4\u8f83 Sol\u3001Terra\u3001Luna \u7684\u516d\u4e2a\u6863\u4f4d\u3002",
+      "\u6839\u636e\u901f\u5ea6\u548c\u53ef\u9760\u6027\u63a8\u8350\u4e00\u4e2a\u6863\u4f4d\u3002"
+    ],
+    "brandColor": "#4F8CFF",
+    "websiteURL": "https://github.com/wangsiyi7/codex-reasoning-reactor",
+    "privacyPolicyURL": "https://github.com/wangsiyi7/codex-reasoning-reactor/blob/main/PRIVACY.md",
+    "composerIcon": "./assets/sol-xhigh.png",
+    "logo": "./assets/sol-ultra.png",
+    "screenshots": [
+      "./assets/screenshot-control-room.png",
+      "./assets/screenshot-ultra.png"
+    ]
+  },
+  "mcpServers": "./.mcp.json"
+}

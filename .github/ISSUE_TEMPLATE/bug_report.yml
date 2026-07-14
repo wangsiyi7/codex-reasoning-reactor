@@ -1,0 +1,61 @@
+name: Bug report
+description: Report a reproducible plugin, widget, estimator, or adapter problem.
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Remove conversation text, account data, access tokens, local user paths, and notifications before attaching logs or images.
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Surface
+      options:
+        - MCP plugin/tool
+        - Conversation widget
+        - Standalone preview
+        - Windows native adapter
+        - Documentation or packaging
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Reactor version
+      placeholder: v0.1.0 or commit SHA
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Node version, and Codex build if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      placeholder: Provide the smallest deterministic sequence.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result and privacy-safe evidence
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I removed private conversations, account identifiers, tokens, and local user paths.
+          required: true

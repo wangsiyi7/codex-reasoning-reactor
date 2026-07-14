@@ -1,0 +1,18 @@
+{
+  "name": "codex-reasoning-reactor-windows-adapter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "An experimental, reversible Windows Codex adapter for Codex Reasoning Reactor.",
+  "scripts": {
+    "inject": "node src/injector.mjs",
+    "watch": "node src/injector.mjs --watch",
+    "capture": "node src/capture-native.mjs",
+    "verify:native": "node src/verify-native.mjs",
+    "test": "node --test",
+    "check": "node --check src/energy-ui.mjs && node --check src/cdp-client.mjs && node --check src/injector.mjs && node --check src/capture-native.mjs && node --check src/verify-native.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

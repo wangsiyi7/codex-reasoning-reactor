@@ -1,0 +1,36 @@
+name: Feature request
+description: Propose a clearer budget signal, estimator improvement, or safe integration.
+title: "[Feature]: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: Which decision is currently hard to understand?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+    validations:
+      required: true
+  - type: textarea
+    id: semantics
+    attributes:
+      label: State relationship
+      description: Explain what the visual or numeric change would mean, not only how it looks.
+    validations:
+      required: true
+  - type: checkboxes
+    id: principles
+    attributes:
+      label: Project constraints
+      options:
+        - label: This does not claim exact billing, quota, or guaranteed performance.
+          required: true
+        - label: This preserves keyboard and reduced-motion behavior.
+          required: true
+        - label: This does not require patching signed Codex application files.
+          required: true

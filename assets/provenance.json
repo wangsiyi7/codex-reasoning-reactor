@@ -1,0 +1,375 @@
+{
+  "schemaVersion": 1,
+  "assetSet": "0.1.0",
+  "note": "No image or video file from the cited X post is included in this repository.",
+  "assets": [
+    {
+      "path": "artwork/originals/luna-low.png",
+      "kind": "AI-assisted source illustration",
+      "purpose": "Full-resolution cold silver Luna body for Light",
+      "generator": "OpenAI image generation (exact model and version not recorded)",
+      "createdAt": "2026-07-13",
+      "inputType": "Project-directed generation; exact prompt/reference chain was not retained",
+      "humanEdits": "No retained edit log; runtime composition and blending are implemented in project CSS",
+      "licenseClass": "original-art",
+      "sha256": "dc2222655bef8a1f98e8710ae64a591d5489d1636526279174c3b694f1f16ac3",
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "bytes": 1089915
+    },
+    {
+      "path": "artwork/originals/luna-medium.png",
+      "kind": "AI-assisted source illustration",
+      "purpose": "Full-resolution ice-blue Luna body for Medium",
+      "generator": "OpenAI image generation (exact model and version not recorded)",
+      "createdAt": "2026-07-13",
+      "inputType": "Project-directed generation; exact prompt/reference chain was not retained",
+      "humanEdits": "No retained edit log; runtime composition and blending are implemented in project CSS",
+      "licenseClass": "original-art",
+      "sha256": "8bc75676ce689e6ddef6b67645bf468ac2322ee52f936abbf72ab35574ae4047",
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "bytes": 1337319
+    },
+    {
+      "path": "artwork/originals/sol-ultra.png",
+      "kind": "AI-assisted source illustration",
+      "purpose": "Full-resolution black-hole Sol body for Ultra",
+      "generator": "OpenAI image generation (exact model and version not recorded)",
+      "createdAt": "2026-07-13",
+      "inputType": "Project-directed generation; exact prompt/reference chain was not retained",
+      "humanEdits": "No retained edit log; runtime composition and blending are implemented in project CSS",
+      "licenseClass": "original-art",
+      "sha256": "deb5bbde1da0a9db207a30cba6ca6cf9aa5dda639726d42cf3c615c0f23a10bd",
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "bytes": 1278224
+    },
+    {
+      "path": "artwork/originals/sol-xhigh.png",
+      "kind": "AI-assisted source illustration",
+      "purpose": "Full-resolution orange-gold Sol body for XHigh and Max",
+      "generator": "OpenAI image generation (exact model and version not recorded)",
+      "createdAt": "2026-07-13",
+      "inputType": "Project-directed generation; exact prompt/reference chain was not retained",
+      "humanEdits": "No retained edit log; runtime composition and blending are implemented in project CSS",
+      "licenseClass": "original-art",
+      "sha256": "5917053ec9e150c060ea197646b18234b327ff32a2e0bc73262f856ba0cb28aa",
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "bytes": 1449153
+    },
+    {
+      "path": "artwork/originals/terra-high.png",
+      "kind": "AI-assisted source illustration",
+      "purpose": "Full-resolution cyan-blue Terra body for High",
+      "generator": "OpenAI image generation (exact model and version not recorded)",
+      "createdAt": "2026-07-13",
+      "inputType": "Project-directed generation; exact prompt/reference chain was not retained",
+      "humanEdits": "No retained edit log; runtime composition and blending are implemented in project CSS",
+      "licenseClass": "original-art",
+      "sha256": "2257b87cfe0befd50ee1ba2d9048c49e90d027dca9c213210c11073b8d0f8142",
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "bytes": 1608299
+    },
+    {
+      "path": "artwork/originals/trail-luna.png",
+      "kind": "AI-assisted source illustration",
+      "purpose": "Full-resolution cold Luna energy trail",
+      "generator": "OpenAI image generation (exact model and version not recorded)",
+      "createdAt": "2026-07-13",
+      "inputType": "Project-directed generation; exact prompt/reference chain was not retained",
+      "humanEdits": "No retained edit log; runtime composition and blending are implemented in project CSS",
+      "licenseClass": "original-art",
+      "sha256": "fbd61641506efd74f8dec7e6c388bad08520aa827854563537152cf5a72d9e10",
+      "dimensions": {
+        "width": 2172,
+        "height": 724
+      },
+      "bytes": 762121
+    },
+    {
+      "path": "artwork/originals/trail-sol.png",
+      "kind": "AI-assisted source illustration",
+      "purpose": "Full-resolution orange-gold Sol energy trail",
+      "generator": "OpenAI image generation (exact model and version not recorded)",
+      "createdAt": "2026-07-13",
+      "inputType": "Project-directed generation; exact prompt/reference chain was not retained",
+      "humanEdits": "No retained edit log; runtime composition and blending are implemented in project CSS",
+      "licenseClass": "original-art",
+      "sha256": "a3f50b363fff64d4593955f7782686d0a88d20d395aaf6d64cc3e769dd49a15a",
+      "dimensions": {
+        "width": 2172,
+        "height": 724
+      },
+      "bytes": 1366970
+    },
+    {
+      "path": "artwork/originals/trail-terra.png",
+      "kind": "AI-assisted source illustration",
+      "purpose": "Full-resolution cyan Terra energy trail",
+      "generator": "OpenAI image generation (exact model and version not recorded)",
+      "createdAt": "2026-07-13",
+      "inputType": "Project-directed generation; exact prompt/reference chain was not retained",
+      "humanEdits": "No retained edit log; runtime composition and blending are implemented in project CSS",
+      "licenseClass": "original-art",
+      "sha256": "a5697a44a04587a11e7cb75fb87d72f54c7c81e9bcfc362b54fd67ce9d78b03d",
+      "dimensions": {
+        "width": 2172,
+        "height": 724
+      },
+      "bytes": 1247189
+    },
+    {
+      "path": "media/native-medium.png",
+      "kind": "project screenshot",
+      "purpose": "Sanitized native-adapter control at Medium",
+      "generator": "Project UI capture",
+      "createdAt": "2026-07-13",
+      "inputType": "Rendered from project code; public copy contains no account or conversation data",
+      "humanEdits": "Sanitized crop where applicable",
+      "licenseClass": "project-screenshot-third-party-ui-excluded",
+      "sha256": "7a9691a17cea3996104c3f9817210cd370a73e13f8c144b4d0b5eecd4cc49650",
+      "dimensions": {
+        "width": 558,
+        "height": 320
+      },
+      "bytes": 151356
+    },
+    {
+      "path": "media/native-ultra.png",
+      "kind": "project screenshot",
+      "purpose": "Sanitized native-adapter control at Ultra",
+      "generator": "Project UI capture",
+      "createdAt": "2026-07-13",
+      "inputType": "Rendered from project code; public copy contains no account or conversation data",
+      "humanEdits": "Sanitized crop where applicable",
+      "licenseClass": "project-screenshot-third-party-ui-excluded",
+      "sha256": "6131b4de172c3f4c7a7c9605432f74039c7e7adf9bb72cb9a36a08e5ca92d5af",
+      "dimensions": {
+        "width": 558,
+        "height": 320
+      },
+      "bytes": 140759
+    },
+    {
+      "path": "media/plugin-medium.png",
+      "kind": "project screenshot",
+      "purpose": "Standalone plugin widget at Medium",
+      "generator": "Project UI capture",
+      "createdAt": "2026-07-13",
+      "inputType": "Rendered from project code; public copy contains no account or conversation data",
+      "humanEdits": "Sanitized crop where applicable",
+      "licenseClass": "project-screenshot-third-party-ui-excluded",
+      "sha256": "571af27bdcfad02de2b47326bb7ee25d9619e02236f841ebb6b344ba1a5c7b87",
+      "dimensions": {
+        "width": 1258,
+        "height": 622
+      },
+      "bytes": 103225
+    },
+    {
+      "path": "media/plugin-mobile.png",
+      "kind": "project screenshot",
+      "purpose": "Responsive plugin widget at Ultra in a 390 × 844 viewport",
+      "generator": "Project UI capture",
+      "createdAt": "2026-07-13",
+      "inputType": "Rendered from project code; public copy contains no account or conversation data",
+      "humanEdits": "Sanitized crop where applicable",
+      "licenseClass": "project-screenshot-third-party-ui-excluded",
+      "sha256": "74cac68856f2c8a7829113210803811cbd2ffa538ff467b16357ca1be4830ca9",
+      "dimensions": {
+        "width": 390,
+        "height": 844
+      },
+      "bytes": 82404
+    },
+    {
+      "path": "media/plugin-ultra.png",
+      "kind": "project screenshot",
+      "purpose": "Standalone plugin widget at Ultra",
+      "generator": "Project UI capture",
+      "createdAt": "2026-07-13",
+      "inputType": "Rendered from project code; public copy contains no account or conversation data",
+      "humanEdits": "Sanitized crop where applicable",
+      "licenseClass": "project-screenshot-third-party-ui-excluded",
+      "sha256": "6a51c01240afce70be625eec3ecca81d5719489a73e2f2faf4eed1dae2d7b866",
+      "dimensions": {
+        "width": 1258,
+        "height": 622
+      },
+      "bytes": 98876
+    },
+    {
+      "path": "plugins/reasoning-budget/assets/luna-low.png",
+      "kind": "optimized AI-assisted illustration",
+      "purpose": "Optimized runtime cold silver Luna body for Light",
+      "generator": "sharp 0.34.5 derivative of artwork/originals (Lanczos3 resize, PNG compression level 9)",
+      "createdAt": "2026-07-13",
+      "inputType": "Derived from artwork/originals/luna-low.png",
+      "humanEdits": "Resized to 384px square (body) or 768×256px (trail); no semantic content change",
+      "licenseClass": "original-art",
+      "sha256": "c22347893f50e6e16cbf27cd17698b68b39b64758f48a26b243c14dc1d1a1e95",
+      "dimensions": {
+        "width": 384,
+        "height": 384
+      },
+      "bytes": 107744
+    },
+    {
+      "path": "plugins/reasoning-budget/assets/luna-medium.png",
+      "kind": "optimized AI-assisted illustration",
+      "purpose": "Optimized runtime ice-blue Luna body for Medium",
+      "generator": "sharp 0.34.5 derivative of artwork/originals (Lanczos3 resize, PNG compression level 9)",
+      "createdAt": "2026-07-13",
+      "inputType": "Derived from artwork/originals/luna-medium.png",
+      "humanEdits": "Resized to 384px square (body) or 768×256px (trail); no semantic content change",
+      "licenseClass": "original-art",
+      "sha256": "e58c69eaf330b40d7cb8b7c97e30a9718bf20252d608c70f289ade11d227cefa",
+      "dimensions": {
+        "width": 384,
+        "height": 384
+      },
+      "bytes": 135798
+    },
+    {
+      "path": "plugins/reasoning-budget/assets/screenshot-control-room.png",
+      "kind": "project screenshot",
+      "purpose": "Plugin catalog screenshot",
+      "generator": "Project UI capture",
+      "createdAt": "2026-07-13",
+      "inputType": "Rendered from project code; public copy contains no account or conversation data",
+      "humanEdits": "Sanitized crop where applicable",
+      "licenseClass": "project-screenshot-third-party-ui-excluded",
+      "sha256": "571af27bdcfad02de2b47326bb7ee25d9619e02236f841ebb6b344ba1a5c7b87",
+      "dimensions": {
+        "width": 1258,
+        "height": 622
+      },
+      "bytes": 103225
+    },
+    {
+      "path": "plugins/reasoning-budget/assets/screenshot-ultra.png",
+      "kind": "project screenshot",
+      "purpose": "Plugin catalog screenshot at Ultra",
+      "generator": "Project UI capture",
+      "createdAt": "2026-07-13",
+      "inputType": "Rendered from project code; public copy contains no account or conversation data",
+      "humanEdits": "Sanitized crop where applicable",
+      "licenseClass": "project-screenshot-third-party-ui-excluded",
+      "sha256": "6a51c01240afce70be625eec3ecca81d5719489a73e2f2faf4eed1dae2d7b866",
+      "dimensions": {
+        "width": 1258,
+        "height": 622
+      },
+      "bytes": 98876
+    },
+    {
+      "path": "plugins/reasoning-budget/assets/sol-ultra.png",
+      "kind": "optimized AI-assisted illustration",
+      "purpose": "Optimized runtime black-hole Sol body for Ultra",
+      "generator": "sharp 0.34.5 derivative of artwork/originals (Lanczos3 resize, PNG compression level 9)",
+      "createdAt": "2026-07-13",
+      "inputType": "Derived from artwork/originals/sol-ultra.png",
+      "humanEdits": "Resized to 384px square (body) or 768×256px (trail); no semantic content change",
+      "licenseClass": "original-art",
+      "sha256": "82b9e431f68166b1885a1199ef17a37948d6a24f3d8aa56534a3f48f81325123",
+      "dimensions": {
+        "width": 384,
+        "height": 384
+      },
+      "bytes": 135079
+    },
+    {
+      "path": "plugins/reasoning-budget/assets/sol-xhigh.png",
+      "kind": "optimized AI-assisted illustration",
+      "purpose": "Optimized runtime orange-gold Sol body for XHigh and Max",
+      "generator": "sharp 0.34.5 derivative of artwork/originals (Lanczos3 resize, PNG compression level 9)",
+      "createdAt": "2026-07-13",
+      "inputType": "Derived from artwork/originals/sol-xhigh.png",
+      "humanEdits": "Resized to 384px square (body) or 768×256px (trail); no semantic content change",
+      "licenseClass": "original-art",
+      "sha256": "ba2826aa2eb0369769b6fc819817371c6f629e42046942344bed5888733890d6",
+      "dimensions": {
+        "width": 384,
+        "height": 384
+      },
+      "bytes": 151424
+    },
+    {
+      "path": "plugins/reasoning-budget/assets/terra-high.png",
+      "kind": "optimized AI-assisted illustration",
+      "purpose": "Optimized runtime cyan-blue Terra body for High",
+      "generator": "sharp 0.34.5 derivative of artwork/originals (Lanczos3 resize, PNG compression level 9)",
+      "createdAt": "2026-07-13",
+      "inputType": "Derived from artwork/originals/terra-high.png",
+      "humanEdits": "Resized to 384px square (body) or 768×256px (trail); no semantic content change",
+      "licenseClass": "original-art",
+      "sha256": "2fac468f214a535878904c6453ebda38180cd7c300c899f23deff36123a8ae8c",
+      "dimensions": {
+        "width": 384,
+        "height": 384
+      },
+      "bytes": 160411
+    },
+    {
+      "path": "plugins/reasoning-budget/assets/trail-luna.png",
+      "kind": "optimized AI-assisted illustration",
+      "purpose": "Optimized runtime cold Luna energy trail",
+      "generator": "sharp 0.34.5 derivative of artwork/originals (Lanczos3 resize, PNG compression level 9)",
+      "createdAt": "2026-07-13",
+      "inputType": "Derived from artwork/originals/trail-luna.png",
+      "humanEdits": "Resized to 384px square (body) or 768×256px (trail); no semantic content change",
+      "licenseClass": "original-art",
+      "sha256": "66b7ba97eb3f77ba64421e7b4c084e5885b5f7d6257147e764815d2dc305e6c8",
+      "dimensions": {
+        "width": 768,
+        "height": 256
+      },
+      "bytes": 98544
+    },
+    {
+      "path": "plugins/reasoning-budget/assets/trail-sol.png",
+      "kind": "optimized AI-assisted illustration",
+      "purpose": "Optimized runtime orange-gold Sol energy trail",
+      "generator": "sharp 0.34.5 derivative of artwork/originals (Lanczos3 resize, PNG compression level 9)",
+      "createdAt": "2026-07-13",
+      "inputType": "Derived from artwork/originals/trail-sol.png",
+      "humanEdits": "Resized to 384px square (body) or 768×256px (trail); no semantic content change",
+      "licenseClass": "original-art",
+      "sha256": "381c25ea66204827c882d7e659eed95cab7bbc26b2933608b11233da679afcbf",
+      "dimensions": {
+        "width": 768,
+        "height": 256
+      },
+      "bytes": 184820
+    },
+    {
+      "path": "plugins/reasoning-budget/assets/trail-terra.png",
+      "kind": "optimized AI-assisted illustration",
+      "purpose": "Optimized runtime cyan Terra energy trail",
+      "generator": "sharp 0.34.5 derivative of artwork/originals (Lanczos3 resize, PNG compression level 9)",
+      "createdAt": "2026-07-13",
+      "inputType": "Derived from artwork/originals/trail-terra.png",
+      "humanEdits": "Resized to 384px square (body) or 768×256px (trail); no semantic content change",
+      "licenseClass": "original-art",
+      "sha256": "43d5dfafe2984e7dbd889bd6d8fa5613dfcb35d8d3634518671cf861b41d8a0a",
+      "dimensions": {
+        "width": 768,
+        "height": 256
+      },
+      "bytes": 173528
+    }
+  ]
+}

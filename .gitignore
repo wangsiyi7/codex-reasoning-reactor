@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.log
+.env
+.env.*
+!.env.example
+**/.logs/
+**/.runtime/
+**/qa/*.png
+.codex-ui-dev-profile/
+.DS_Store
+Thumbs.db

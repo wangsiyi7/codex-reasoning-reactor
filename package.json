@@ -1,0 +1,22 @@
+{
+  "name": "codex-reasoning-reactor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Make Codex reasoning budgets visible through an MCP plugin and an optional Windows adapter.",
+  "license": "MIT",
+  "repository": "https://github.com/wangsiyi7/codex-reasoning-reactor",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "preview": "node plugins/reasoning-budget/scripts/preview-server.mjs",
+    "test:plugin": "node --test plugins/reasoning-budget/test/budget-engine.test.mjs plugins/reasoning-budget/test/mcp-server.test.mjs",
+    "test:adapter": "npm --prefix native-adapter/windows test",
+    "test": "npm run test:plugin && npm run test:adapter",
+    "check:plugin": "node --check plugins/reasoning-budget/scripts/budget-engine.mjs && node --check plugins/reasoning-budget/scripts/mcp-server.mjs && node --check plugins/reasoning-budget/scripts/widget-resource.mjs && node --check plugins/reasoning-budget/scripts/preview-server.mjs",
+    "check:adapter": "npm --prefix native-adapter/windows run check",
+    "check": "npm run check:plugin && npm run check:adapter && node scripts/validate-repository.mjs && node scripts/generate-asset-manifest.mjs --check && node scripts/check-links.mjs",
+    "assets:manifest": "node scripts/generate-asset-manifest.mjs"
+  }
+}
